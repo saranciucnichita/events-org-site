@@ -83,18 +83,16 @@ const [disabledId, setDisabledId] = useState("");
 const [locations, setLocations] = useState<Location[]>([]);
 
     useEffect(() => {
-        const fetchLocations = async () => {
+      (async () => {
             const result = await getLocations();
             if (result.success) {
                 setLocations(result.data || []); 
             } else {
                 console.error(result.error);
-                setDisabledId("location-select");
-                
-            }
-        };
-
-        fetchLocations();
+                setDisabledId("location-select");   
+            };
+      })();
+      return;
     }, []);
 
   const [authButton, setAuthButton] = useState<boolean>(true);

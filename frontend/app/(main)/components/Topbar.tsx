@@ -13,7 +13,7 @@ import { useState, ReactElement } from "react";
 import LogoutIcon from "@mui/icons-material/Logout";
 import ManageAccountsIcon from "@mui/icons-material/ManageAccounts";
 import ListItemIcon from "@mui/material/ListItemIcon";
-import { redirect } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 import Image from "next/image";
 import logo from "/public/EVENT logo.svg";
 import Link from "next/link";
@@ -59,12 +59,12 @@ export default function TopBar({ LoggedIn }: BarProps) {
 
   const redirectProfile = () => {
     setAnchorEl(null);
-    redirect("/dashboard");
+    permanentRedirect("/dashboard");
   };
 
   const purgeCookie = () => {
     setAnchorEl(null);
-    redirect("/logout");
+    permanentRedirect("/logout");
   };
 
   return (

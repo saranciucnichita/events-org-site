@@ -30,6 +30,7 @@ import Link from "@mui/material/Link";
 import SupportIcon from "@mui/icons-material/Support";
 import Divider from "@mui/material/Divider";
 import { redirect } from "next/navigation";
+import { loginUser } from "../../actions";
 
 const theme = createTheme({
   palette: {
@@ -44,7 +45,7 @@ export default function UserForm() {
 
   const [formData, setFormData] = useState({
     username: "",
-    password: "",
+    pass: "",
   });
   const [loginButton, setLoginButton] = useState<boolean>(true);
   const [slide, setSlide] = useState<boolean>(true);
@@ -72,8 +73,21 @@ export default function UserForm() {
   const handleSubmit = async (e: SubmitEvent) => {
     e.preventDefault();
     setLoginButton(true);
-    setSlide(false);
-    redirect("/dashboard");
+    (async () => {
+      console.log("Sending data to login: ", formData);
+      const result = await loginUser(formData);
+      if (result.success) {
+        redirect("/dashboard");
+      } else {
+        /*setErrMsg(result.error.message); To do: implement error snackbar in login page
+        setSnackbarOpen(true); */
+        console.error(result.error);
+        setFormData({
+          username: "",
+          pass: "",
+        }); // Clear form
+      }
+    })();
   };
 
   function handleRedirect() {
@@ -173,8 +187,8 @@ export default function UserForm() {
                       </InputAdornment>
                     }
                     label="Password"
-                    value={formData.password}
-                    name="password"
+                    value={formData.pass}
+                    name="pass"
                     onChange={handleChange}
                     required
                   />

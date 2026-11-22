@@ -15,6 +15,7 @@ model User {
   password   String
   locationId Int?      @map("locationId")
   location   Location? @relation(fields: [locationId], references: [id])
+  events Event[]
 
   @@map("user")
 }
@@ -26,3 +27,55 @@ model Location {
 
   @@map("location")
 }
+
+model Event {
+  id          Int   @id @default(autoincrement())
+  clientId Int?      @map("clientId")
+  user User? @relation(fields: [clientId], references: [id])
+  name        String
+  address     String
+  locationId  Int?      @map("locationId")
+  startTime   DateTime @default(now()) // Testing in now()
+  duration    Int?
+  status      status_types @default(draft)
+  estimatedBudget Decimal? @db.Decimal(10, 2)
+
+  @@map("event")
+}
+
+enum status_types {
+  draft
+  confirmed
+  in_progress
+  completed
+  cancelled
+}
+
+/*
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  name      String?
+  posts     Post[]
+  createdAt DateTime @default(now())
+}
+
+model Post {
+  id        Int      @id @default(autoincrement())
+  title     String
+  published Boolean  @default(false)
+  authorId  Int
+  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([authorId])
+}
+*/

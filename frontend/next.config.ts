@@ -5,14 +5,23 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   cacheComponents: true,
   partialPrefetching: true,
+  poweredByHeader: false,
   experimental: {
     // Use the Rust port instead of the Babel transform
     turbopackRustReactCompiler: true,
+    agentFeedback: true,
     agentUpgrade: 'latest',
     turbopackGc: true,
     turbopackLazyDynamicImports: true,
     turbopackPluginRuntimeStrategy: 'forceWorkerThreads',
-    agentFeedback: true,
+  },
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
+      },
+    },
   },
 };
 

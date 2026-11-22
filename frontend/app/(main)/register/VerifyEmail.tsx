@@ -44,7 +44,7 @@ export default function MailComponent({
           console.error(result.error);
         }
       })();
-      return;
+      return redirect("/dashboard");
     } else {
       const interval = setInterval(() => {
         setCount((prevCount: number) => prevCount + 1);

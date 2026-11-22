@@ -18,6 +18,8 @@ import { hash } from 'bcrypt';
 import { UpdateUserDto } from './updateuser.dto.js';
 import { LocationService } from './location.service.js';
 import { CreateUserDto } from './createuser.dto.js';
+import { EventService } from './event.service.js';
+import { Event as EventModel } from './generated/prisma/client.js';
 
 @Controller()
 export class AppController {
@@ -25,8 +27,10 @@ export class AppController {
     private readonly UserService: UserService,
     private readonly AuthService: AuthService,
     private readonly LocationService: LocationService,
+    private readonly EventService: EventService,
   ) {}
 
+  // User
   @Get('user/:id')
   async getUserById(@Param('id') id: string): Promise<UserModel | null> {
     return this.UserService.user({ id: Number(id) });
@@ -81,16 +85,6 @@ export class AppController {
     }
   }
 
-  @Post('location')
-  async signupLocation(@Body() location: { name: string }): Promise<any> {
-    return this.LocationService.add(location);
-  }
-
-  @Get('locations')
-  async getLocations(): Promise<LocationModel[]> {
-    return this.LocationService.locations({});
-  }
-
   @UseGuards(AuthGuard('jwt'))
   @Get('me')
   async getProfile(@Request() req: any) {
@@ -112,5 +106,22 @@ export class AppController {
       where: { id: Number(id) },
       data: updateuser,
     });
+  }
+
+  // Location
+  @Post('location')
+  async signupLocation(@Body() location: { name: string }): Promise<any> {
+    return this.LocationService.add(location);
+  }
+
+  @Get('locations')
+  async getLocations(): Promise<LocationModel[]> {
+    return this.LocationService.locations({});
+  }
+
+  // Event
+  @Get("event/:id")
+  async getEventById(@Param("id") id: string): Promise<EventModel | null> {
+    return this.EventService.event({ id: Number(id) });
   }
 }
