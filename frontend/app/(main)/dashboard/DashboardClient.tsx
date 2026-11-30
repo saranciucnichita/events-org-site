@@ -1,20 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import {
-  Box,
-  Card,
-  CardContent,
-  CardActions,
-  Typography,
-  Button,
-  Avatar,
-  Grid,
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
-} from "@mui/material"; // To do - fix barrel imports
+import Box from "@mui/material/Box";
+import Dialog from '@mui/material/Dialog';
+import DialogActions from '@mui/material/DialogActions';
+import DialogContent from '@mui/material/DialogContent';
+import DialogTitle from '@mui/material/DialogTitle';
+import Card from '@mui/material/Card';
+import CardContent from "@mui/material/CardContent";
+import CardActions from "@mui/material/CardActions";
+import Button from '@mui/material/Button';
+import Typography from '@mui/material/Typography';
+import Grid from '@mui/material/Grid';
+import Avatar from "@mui/material/Avatar";
+
 import { Mail } from "@mui/icons-material";
 import TopBar from "../components/Topbar";
 import { form } from "../components/FormDataInterface";
@@ -67,7 +66,6 @@ export default function DashboardClient({ user }: { user: form }) {
         </Card>
       </Box>
 
-      {/* Dynamic MUI Dialog */}
       <Dialog open={activeDialog !== null} onClose={handleClose} fullWidth maxWidth="xs">
         {activeDialog === "details" && (
           <>

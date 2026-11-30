@@ -7,10 +7,10 @@ export class LocationService {
   constructor(private prisma: PrismaService) {}
 
   async location(
-    LocationWhereUniqueInput: Prisma.LocationWhereUniqueInput,
+    locationWhereUniqueInput: Prisma.LocationWhereUniqueInput,
   ): Promise<Location | null> {
     return this.prisma.location.findUnique({
-      where: LocationWhereUniqueInput,
+      where: locationWhereUniqueInput,
     });
   }
 

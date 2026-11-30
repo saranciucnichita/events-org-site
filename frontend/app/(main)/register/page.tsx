@@ -5,7 +5,6 @@ import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
-import CssBaseline from '@mui/material/CssBaseline';
 import { blueGrey } from "@mui/material/colors";
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 import Image from 'next/image';
@@ -43,8 +42,8 @@ const theme = createTheme({
 });
 
 interface Location {
-    id: number;
-    name: string;
+  id: number;
+  name: string;
 }
 
 const WrappedLabel = styled(InputBase)(({ theme }) => ({
@@ -57,7 +56,7 @@ const WrappedLabel = styled(InputBase)(({ theme }) => ({
     backgroundColor: (theme.vars ?? theme).palette.background.paper,
     border: '1px solid #ced4da',
     fontSize: 16,
-    padding: '16.5px 26px 16.5px 12px', 
+    padding: '16.5px 26px 16.5px 12px',
     transition: theme.transitions.create(['border-color', 'box-shadow']),
     '&:focus': {
       borderRadius: 4,
@@ -79,21 +78,21 @@ export default function UserForm() {
     locationId: "",
   });
 
-const [disabledId, setDisabledId] = useState("");
-const [locations, setLocations] = useState<Location[]>([]);
+  const [disabledId, setDisabledId] = useState("");
+  const [locations, setLocations] = useState<Location[]>([]);
 
-    useEffect(() => {
-      (async () => {
-            const result = await getLocations();
-            if (result.success) {
-                setLocations(result.data || []); 
-            } else {
-                console.error(result.error);
-                setDisabledId("location-select");   
-            };
-      })();
-      return;
-    }, []);
+  useEffect(() => {
+    (async () => {
+      const result = await getLocations();
+      if (result.success) {
+        setLocations(result.data || []);
+      } else {
+        console.error(result.error);
+        setDisabledId("location-select");
+      };
+    })();
+    return;
+  }, []);
 
   const [authButton, setAuthButton] = useState<boolean>(true);
   const [isMailSent, setMail] = useState<boolean>(false);
@@ -127,7 +126,7 @@ const [locations, setLocations] = useState<Location[]>([]);
 
   const handleLocation = (event: SelectChangeEvent<number | string>) => {
     const value = event.target.value;
-     setFormData({
+    setFormData({
       ...formData,
       locationId: value ? Number(value) : "",
     });
@@ -176,7 +175,6 @@ const [locations, setLocations] = useState<Location[]>([]);
 
   return (
     <ThemeProvider theme={theme}>
-      <CssBaseline />
       <Slide direction="right" in={slide} timeout={{
         enter: 0,
         exit: 300,
@@ -245,7 +243,7 @@ const [locations, setLocations] = useState<Location[]>([]);
                     id="location-select"
                     value={formData.locationId}
                     onChange={handleLocation}
-                    input={<WrappedLabel fullWidth/>}
+                    input={<WrappedLabel fullWidth />}
                     disabled={disabledId.includes("location-select")}
                   >
                     <MenuItem value="">

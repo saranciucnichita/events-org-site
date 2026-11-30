@@ -1,5 +1,7 @@
 @layer theme, base, mui, components, utilities;
 @import "tailwindcss";
+/* Follow Material UI's class color scheme (`html.dark` / `html.light`). */
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   --background: #ffffff;

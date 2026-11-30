@@ -12,7 +12,6 @@ import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
-import CssBaseline from "@mui/material/CssBaseline";
 import { blueGrey } from "@mui/material/colors";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import Image from "next/image";
@@ -98,7 +97,6 @@ export default function UserForm() {
 
   return (
     <ThemeProvider theme={theme}>
-      <CssBaseline />
       <Slide
         direction="right"
         in={slide}

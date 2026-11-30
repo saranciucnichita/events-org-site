@@ -7,7 +7,6 @@ import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import { blueGrey } from "@mui/material/colors";
-import CssBaseline from "@mui/material/CssBaseline";
 import Box from "@mui/material/Box";
 import SpeedDial from "@mui/material/SpeedDial";
 import SpeedDialIcon from "@mui/material/SpeedDialIcon";
@@ -45,7 +44,6 @@ export default function DashboardPage() {
 
   return (
     <ThemeProvider theme={theme}>
-      <CssBaseline />
 
       <TopBar />
       <Box sx={{ padding: "2rem", marginTop: "64px" }}>

@@ -4,7 +4,6 @@ import nextTs from "eslint-config-next/typescript";
 import js from "@eslint/js";
 import globals from "globals";
 import tseslint from "typescript-eslint";
-import pluginReact from "eslint-plugin-react";
 const eslintConfig = defineConfig([
   {
     plugins: { js },
@@ -12,7 +11,6 @@ const eslintConfig = defineConfig([
     languageOptions: { globals: {...globals.browser, ...globals.node}}
   },
   tseslint.configs.recommended,
-  pluginReact.configs.flat.recommended,
 
   ...nextVitals,
   ...nextTs,

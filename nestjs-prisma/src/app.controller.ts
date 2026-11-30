@@ -124,4 +124,15 @@ export class AppController {
   async getEventById(@Param("id") id: string): Promise<EventModel | null> {
     return this.EventService.event({ id: Number(id) });
   }
+
+@Get("events/user/:clientid")
+async getEventsByClient(@Param("clientid") clientId: string): Promise<EventModel[]> {
+  const numericClientId = Number(clientId);
+
+  return this.EventService.events({
+    where: {
+      clientId: numericClientId,
+    },
+  });
+}
 }
