@@ -1,4 +1,4 @@
-'use client';
+"use client";
 import useScrollTrigger from "@mui/material/useScrollTrigger";
 import AppBar from "@mui/material/AppBar";
 import Toolbar from "@mui/material/Toolbar";
@@ -13,7 +13,7 @@ import { useState, ReactElement } from "react";
 import LogoutIcon from "@mui/icons-material/Logout";
 import ManageAccountsIcon from "@mui/icons-material/ManageAccounts";
 import ListItemIcon from "@mui/material/ListItemIcon";
-import { permanentRedirect } from "next/navigation";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 import logo from "/public/EVENT logo.svg";
 import Link from "next/link";
@@ -47,6 +47,7 @@ function HideOnScroll({ children }: Props) {
 }
 
 export default function TopBar({ LoggedIn }: BarProps) {
+  const router = useRouter();
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 
   const handleMenu = (event: React.MouseEvent<HTMLElement>) => {
@@ -59,12 +60,12 @@ export default function TopBar({ LoggedIn }: BarProps) {
 
   const redirectProfile = () => {
     setAnchorEl(null);
-    permanentRedirect("/dashboard");
+    router.push("/dashboard");
   };
 
   const purgeCookie = () => {
     setAnchorEl(null);
-    permanentRedirect("/logout");
+    router.push("/logout");
   };
 
   return (

@@ -11,15 +11,20 @@ export class AuthService {
   ) {}
 
   async validateUser(username: string, pass: string): Promise<any> {
+    try {
     const users = await this.userService.users({
       where: { username: username },
     });
+    
     const user = users[0];
 
     if (user && (await compare(pass, user.password))) {
       const { password, ...result } = user;
       return result;
     }
+  } catch (e) {
+    throw e;
+  }
     return null;
   }
 

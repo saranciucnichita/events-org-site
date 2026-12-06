@@ -1,4 +1,3 @@
-import React from "react";
 import {
   Card,
   CardContent,
@@ -12,17 +11,19 @@ import {
   CalendarToday as CalendarIcon,
   AccessTime as TimeIcon,
   Place as PlaceIcon,
-  AttachMoney as MoneyIcon,
   Category as CategoryIcon,
 } from "@mui/icons-material";
+import PersonIcon from '@mui/icons-material/Person';
+import AccountBalanceIcon from '@mui/icons-material/AccountBalance';
 
 // Определение типов для статуса события
 type EventStatus =
-  "draft" | "confirmed" | "in_progress" | "completed" | "cancelled";
+  "draft" | "confirmed" | "in_progress" | "completed" | "cancelled" | (string & {});
 
 interface EventCardProps {
   category: string;
   town: string;
+  organizer: string;
   name: string;
   startTime: string; // Формат ISO или форматированная строка
   duration: string; // Например, "2 часа", "3 дня"
@@ -30,7 +31,7 @@ interface EventCardProps {
   estimatedBudget: number;
 }
 
-// Хелпер для настройки цвета и текста тега статуса
+// Set up color/text for status
 const getStatusConfig = (status: EventStatus) => {
   const configs: Record<
     EventStatus,
@@ -39,11 +40,11 @@ const getStatusConfig = (status: EventStatus) => {
       color: "default" | "primary" | "success" | "warning" | "error";
     }
   > = {
-    draft: { label: "Черновик", color: "default" },
-    confirmed: { label: "Подтверждено", color: "primary" },
-    in_progress: { label: "В процессе", color: "warning" },
-    completed: { label: "Завершено", color: "success" },
-    cancelled: { label: "Отменено", color: "error" },
+    draft: { label: "Schița", color: "default" },
+    confirmed: { label: "Confirmat", color: "primary" },
+    in_progress: { label: "In proces", color: "warning" },
+    completed: { label: "Completat", color: "success" },
+    cancelled: { label: "Anulat", color: "error" },
   };
   return configs[status];
 };
@@ -52,6 +53,7 @@ export const EventOrganizationCard: React.FC<EventCardProps> = ({
   category,
   town,
   name,
+  organizer,
   startTime,
   duration,
   status,
@@ -74,7 +76,6 @@ export const EventOrganizationCard: React.FC<EventCardProps> = ({
       className="mx-7"
     >
       <CardContent sx={{ p: 3 }}>
-        {/* Верхняя строка: Категория и Статус */}
         <Box
           sx={{
             display: "flex",
@@ -102,7 +103,6 @@ export const EventOrganizationCard: React.FC<EventCardProps> = ({
           />
         </Box>
 
-        {/* Название события */}
         <Typography
           variant="h6"
           component="h2"
@@ -112,12 +112,25 @@ export const EventOrganizationCard: React.FC<EventCardProps> = ({
           {name}
         </Typography>
 
-        {/* Детали события */}
         <Stack sx={{ spacing: "1.5" }} className="my-2.5">
+
+          <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+            <PersonIcon color="action" fontSize="small" />
+            <Typography variant="body2" color="text.secondary">
+              Coordonator:{" "}
+              <Box
+                component="span"
+                sx={{ fontWeight: "600", color: "text.primary" }}
+              >
+                {organizer}
+              </Box>
+            </Typography>
+          </Box>
+
           <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
             <PlaceIcon color="action" fontSize="small" />
             <Typography variant="body2" color="text.secondary">
-              Город:{" "}
+              Oraș:{" "}
               <Box
                 component="span"
                 sx={{ fontWeight: "600", color: "text.primary" }}
@@ -130,7 +143,7 @@ export const EventOrganizationCard: React.FC<EventCardProps> = ({
           <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
             <CalendarIcon color="action" fontSize="small" />
             <Typography variant="body2" color="text.secondary">
-              Начало:{" "}
+              Începutul:{" "}
               <Box component="span" color="text.primary">
                 {startTime}
               </Box>
@@ -140,7 +153,7 @@ export const EventOrganizationCard: React.FC<EventCardProps> = ({
           <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
             <TimeIcon color="action" fontSize="small" />
             <Typography variant="body2" color="text.secondary">
-              Длительность:{" "}
+              Durata:{" "}
               <Box component="span" color="text.primary">
                 {duration}
               </Box>
@@ -150,7 +163,6 @@ export const EventOrganizationCard: React.FC<EventCardProps> = ({
 
         <Divider sx={{ my: 2, borderStyle: "dashed" }} />
 
-        {/* Нижняя часть: Бюджет */}
         <Box
           sx={{
             display: "flex",
@@ -159,12 +171,12 @@ export const EventOrganizationCard: React.FC<EventCardProps> = ({
           }}
         >
           <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
-            <MoneyIcon color="primary" fontSize="small" />
+            <AccountBalanceIcon color="primary" fontSize="small" sx={{mr: 1}} />
             <Typography
               variant="body2"
               sx={{ color: "text.secondary", fontWeight: "500" }}
             >
-              Планируемый бюджет
+              Buget planificat
             </Typography>
           </Box>
           <Typography
@@ -172,21 +184,10 @@ export const EventOrganizationCard: React.FC<EventCardProps> = ({
             component="span"
             sx={{ fontWeight: 700, color: "primary.main" }}
           >
-            ${estimatedBudget.toLocaleString()}
+            {estimatedBudget.toLocaleString()}L
           </Typography>
         </Box>
       </CardContent>
     </Card>
   );
 };
-
-// Пример использования компонента:
-// <EventOrganizationCard
-//   category="Конференция"
-//   town="Кишинёв"
-//   name="Tech Motivation Summit 2026"
-//   startTime="25 Октября 2026, 10:00"
-//   duration="8 часов"
-//   status="confirmed"
-//   estimatedBudget={15000}
-// />

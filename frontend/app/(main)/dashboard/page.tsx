@@ -2,7 +2,7 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { Box, CircularProgress } from "@mui/material";
-import { getAccountData } from "../../actions";
+import { getAccountData, getEventsByUser } from "../../actions";
 import DashboardClient from "./DashboardClient";
 
 async function DashboardContent() {
@@ -11,8 +11,10 @@ async function DashboardContent() {
   if (!user) {
     redirect("/login");
   }
+  console.log("Retrieved user: ", user.id);
 
-  return <DashboardClient user={user} />;
+  const events = await getEventsByUser(user.id);
+  return <DashboardClient user={user} events={events} />;
 }
 
 export default function DashboardPage() {

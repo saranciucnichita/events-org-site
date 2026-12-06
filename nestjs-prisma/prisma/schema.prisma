@@ -15,8 +15,8 @@ model User {
   password   String
   locationId Int?      @map("locationId")
   location   Location? @relation(fields: [locationId], references: [id])
-  events Event[]
-
+  clientEvents    Event[] @relation("ClientEvents")
+  organizerEvents Event[] @relation("OrganizerEvents")
   @@map("user")
 }
 
@@ -24,17 +24,29 @@ model Location {
   id    Int    @id @default(autoincrement())
   name  String @unique @db.VarChar(100)
   users User[]
-
+  events Event[] 
   @@map("location")
+}
+
+model Event_categories {
+  id    Int    @id @default(autoincrement())
+  name  String @unique @db.VarChar(100)
+  events Event[]
+  @@map("event_categories")
 }
 
 model Event {
   id          Int   @id @default(autoincrement())
-  clientId Int?      @map("clientId")
-  user User? @relation(fields: [clientId], references: [id])
+  clientId Int      @map("clientId")
+  organizerId Int?   @map ("organizerId")
+  user User @relation("ClientEvents", fields: [clientId], references: [id])
+  organizer   User?  @relation("OrganizerEvents", fields: [organizerId], references: [id])
   name        String
+  categoryId Int? @map("categoryId")
+  category Event_categories? @relation(fields: [categoryId], references: [id])
   address     String
   locationId  Int?      @map("locationId")
+  location   Location? @relation(fields: [locationId], references: [id])
   startTime   DateTime @default(now()) // Testing in now()
   duration    Int?
   status      status_types @default(draft)

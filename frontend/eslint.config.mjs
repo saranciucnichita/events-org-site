@@ -8,7 +8,7 @@ const eslintConfig = defineConfig([
   {
     plugins: { js },
     extends: ["js/recommended"],
-    languageOptions: { globals: {...globals.browser, ...globals.node}}
+    languageOptions: { globals: { ...globals.browser, ...globals.node } },
   },
   tseslint.configs.recommended,
 

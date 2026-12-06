@@ -3,7 +3,7 @@ import { IsOptional, IsInt, IsString } from 'class-validator';
 
 export class CreateUserDto {
   @IsString()
-  username: string= '';
+  username: string = '';
 
   @IsString()
   email: string = '';
@@ -16,7 +16,9 @@ export class CreateUserDto {
   password: string = '';
 
   @IsOptional()
-  @Transform(({ value }) => (value === '' || value == null ? null : Number(value)))
+  @Transform(({ value }) =>
+    value === '' || value == null ? null : Number(value),
+  )
   @IsInt()
   locationId?: number | null;
 }

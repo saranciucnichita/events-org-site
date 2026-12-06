@@ -28,7 +28,7 @@ import VisibilityOff from "@mui/icons-material/VisibilityOff";
 import Link from "@mui/material/Link";
 import SupportIcon from "@mui/icons-material/Support";
 import Divider from "@mui/material/Divider";
-import { redirect } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { loginUser } from "../../actions";
 
 const theme = createTheme({
@@ -40,6 +40,7 @@ const theme = createTheme({
 });
 
 export default function UserForm() {
+  const router = useRouter();
   const outlinedPasswordId = useId();
 
   const [formData, setFormData] = useState({
@@ -72,27 +73,26 @@ export default function UserForm() {
   const handleSubmit = async (e: SubmitEvent) => {
     e.preventDefault();
     setLoginButton(true);
-    (async () => {
-      console.log("Sending data to login: ", formData);
-      const result = await loginUser(formData);
-      if (result.success) {
-        redirect("/dashboard");
-      } else {
-        /*setErrMsg(result.error.message); To do: implement error snackbar in login page
-        setSnackbarOpen(true); */
-        console.error(result.error);
-        setFormData({
-          username: "",
-          pass: "",
-        }); // Clear form
-      }
-    })();
+    console.log("Sending data to login: ", formData);
+    const result = await loginUser(formData);
+    if (result.success) {
+      router.push("/dashboard");
+    } else {
+      /*setErrMsg(result.error.message); To do: implement error snackbar in login page
+      setSnackbarOpen(true); */
+      console.error(result.error);
+      setFormData({
+        username: "",
+        pass: "",
+      }); // Clear form
+      setSlide(true); // Return to form
+    };
   };
 
   function handleRedirect() {
     setLoginButton(true);
     setSlide(false);
-    redirect("/register");
+    router.push("/register");
   }
 
   return (
@@ -192,6 +192,7 @@ export default function UserForm() {
                   />
                 </FormControl>
                 <Link
+                  type="button"
                   component="button"
                   variant="body2"
                   onClick={() => {
@@ -212,6 +213,7 @@ export default function UserForm() {
               }}
             >
               <Button
+                type="button"
                 fullWidth
                 variant="outlined"
                 onClick={() => alert("Reset password")}

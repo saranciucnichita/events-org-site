@@ -1,12 +1,14 @@
-import { Injectable } from "@nestjs/common";
-import { PrismaService } from "./prisma.service.js";
-import { Event, Prisma } from "./generated/prisma/client.js";
+import { Injectable } from '@nestjs/common';
+import { PrismaService } from './prisma.service.js';
+import { Event, Prisma } from './generated/prisma/client.js';
 
 @Injectable()
 export class EventService {
   constructor(private prisma: PrismaService) {}
 
-  async event(eventWhereUniqueInput: Prisma.EventWhereUniqueInput): Promise<Event | null> {
+  async event(
+    eventWhereUniqueInput: Prisma.EventWhereUniqueInput,
+  ): Promise<Event | null> {
     return this.prisma.event.findUnique({
       where: eventWhereUniqueInput,
     });
@@ -18,14 +20,16 @@ export class EventService {
     cursor?: Prisma.EventWhereUniqueInput;
     where?: Prisma.EventWhereInput;
     orderBy?: Prisma.EventOrderByWithRelationInput;
+    include?: Prisma.EventInclude,
   }): Promise<Event[]> {
-    const { skip, take, cursor, where, orderBy } = params;
+    const { skip, take, cursor, where, orderBy, include } = params;
     return this.prisma.event.findMany({
       skip,
       take,
       cursor,
       where,
       orderBy,
+      include: include
     });
   }
 

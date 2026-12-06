@@ -1,6 +1,6 @@
 "use server";
 import { cookies } from "next/headers";
-import { form } from "./(main)/components/FormDataInterface";
+import { form, eventdata } from "./(main)/components/FormDataInterface";
 
 export async function registerUser(formData: form) {
   try {
@@ -32,7 +32,7 @@ export async function registerUser(formData: form) {
   }
 }
 
-export async function loginUser(loginData: { username: string, pass: string }) {
+export async function loginUser(loginData: { username: string; pass: string }) {
   try {
     const response = await fetch("http://localhost:4000/auth/login", {
       method: "POST",
@@ -62,7 +62,12 @@ export async function loginUser(loginData: { username: string, pass: string }) {
   }
 }
 
-export async function getLocations() {
+interface Location {
+  id: number;
+  name: string;
+}
+
+export async function getLocations(): Promise<{success: boolean; data?: Array<Location>; error?: unknown; }> {
   try {
     const response = await fetch("http://localhost:4000/locations", {
       method: "GET",
@@ -75,14 +80,63 @@ export async function getLocations() {
       return { success: true, data: locations };
     }
     const err = await response.json();
-    console.error("Server error response:", response.status);
+    console.error("Server error response: ", response.status);
     return { success: false, error: err };
   } catch (error) {
-    console.error("Network error on server:", error);
+    console.error("Network error on server: ", error);
     return { success: false, error: error };
   }
 }
 
+export async function getAccountData(): Promise<form | null> {
+  try {
+    const cookieStore = await cookies();
+    const token = cookieStore.get("auth_token")?.value;
+    if (!token) return null;
+    else {
+      const response = await fetch("http://localhost:4000/me", {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+        cache: "no-store",
+      });
+
+      if (response.ok) {
+        return response.json() as Promise<form>;
+      }
+
+      return null;
+    }
+  } catch (error) {
+    console.error("Account data retrieval failed: ", error);
+    return null;
+  }
+}
+
+export async function requestDelete(id: number) {
+  try {
+    const response = await fetch(`http://localhost:4000/user/${id}`, {
+      method: "DELETE",
+      headers: { "Content-Type": "application/json" },
+    });
+
+    if (response.ok) {
+      const cookieStore = await cookies();
+      cookieStore.delete("auth_token");
+      return { success: true };
+    }
+    const err = await response.json();
+    console.error("Server error response: ", response.status);
+    return { success: false, error: err };
+  } catch (error) {
+    console.error("Network error on server: ", error);
+    return { success: false, error: error };
+  }
+}
+
+/*
 export async function getAccountData() {
   const cookieStore = await cookies();
   const token = cookieStore.get("auth_token")?.value;
@@ -119,27 +173,46 @@ export async function getAccountData() {
       : new Error("Unknown error fetching account data");
   }
 }
+*/
 
-
-export async function getUserOrderedEvents(clientId: number) {
+export async function getEventsByUser(clientId: number): Promise<eventdata[]> {
   try {
-    const response = await fetch(`http://localhost:4000/events/user/${clientId}`, {
+    const response = await fetch(
+      `http://localhost:4000/events/user/${clientId}`,
+      {
+        method: "GET",
+        headers: { "Content-Type": "application/json" },
+      },
+    );
+
+    if (response.ok) {
+      const data: eventdata[] = await response.json();
+      return data;
+    }
+    const err = await response.json();
+    console.error("Server error response: ", response.status, err);
+  } catch (error) {
+    console.error("Network error on server:", error);
+  }
+  return [];
+}
+
+export async function getCompanyWorkers(): Promise<Array<number>> {
+  try {
+    const response = await fetch("http://localhost:4000/company-members", {
       method: "GET",
       headers: { "Content-Type": "application/json" },
     });
 
     if (response.ok) {
       const data = await response.json();
-      const events = Array.isArray(data) ? data : data.data || [];
-      return { success: true, data: events };
+      const ids = Array.isArray(data) ? data : data.data || [];
+      return ids;
     }
     const err = await response.json();
-    console.error("Server error response:", response.status);
-    return { success: false, error: err };
-
+    console.error("Server error response: ", response.status, err);
   } catch (error) {
-
-    console.error("Network error on server:", error);
-    return { success: false, error: error };
+    console.error("Network error on server: ", error);
   }
+  return [];
 }

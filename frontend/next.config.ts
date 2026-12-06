@@ -6,14 +6,13 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  agentRules: false,
   experimental: {
     // Use the Rust port instead of the Babel transform
     turbopackRustReactCompiler: true,
-    agentFeedback: true,
-    agentUpgrade: 'latest',
     turbopackGc: true,
     turbopackLazyDynamicImports: true,
-    turbopackPluginRuntimeStrategy: 'forceWorkerThreads',
+    turbopackPluginRuntimeStrategy: "forceWorkerThreads",
   },
   turbopack: {
     rules: {

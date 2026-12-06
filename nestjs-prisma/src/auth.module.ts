@@ -15,7 +15,13 @@ import { JwtModule } from '@nestjs/jwt';
       signOptions: { expiresIn: '1h' },
     }),
   ],
-  providers: [AuthService, JwtStrategy, UserService, PrismaService, EventService],
+  providers: [
+    AuthService,
+    JwtStrategy,
+    UserService,
+    PrismaService,
+    EventService,
+  ],
   exports: [AuthService],
 })
 export class AuthModule {}

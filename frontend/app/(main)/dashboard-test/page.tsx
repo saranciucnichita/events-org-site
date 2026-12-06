@@ -44,7 +44,6 @@ export default function DashboardPage() {
 
   return (
     <ThemeProvider theme={theme}>
-
       <TopBar />
       <Box sx={{ padding: "2rem", marginTop: "64px" }}>
         <Card sx={{ maxWidth: 275, mx: "auto" }}>
@@ -85,6 +84,7 @@ export default function DashboardPage() {
       <EventOrganizationCard
         category="Конференция"
         town="Кишинёв"
+        organizer="Sergiu Chilat"
         name="Tech Motivation Summit 2026"
         startTime="25 Октября 2026, 10:00"
         duration="8 часов"

@@ -1,42 +1,50 @@
-'use client';
-import { useState, useEffect, useRef, useId, ChangeEvent, SubmitEvent, MouseEvent } from 'react';
-import Typography from '@mui/material/Typography';
-import Button from '@mui/material/Button';
-import TextField from '@mui/material/TextField';
-import Box from '@mui/material/Box';
-import Container from '@mui/material/Container';
+"use client";
+import {
+  useState,
+  useEffect,
+  useRef,
+  useId,
+  ChangeEvent,
+  SubmitEvent,
+  MouseEvent,
+} from "react";
+import Typography from "@mui/material/Typography";
+import Button from "@mui/material/Button";
+import TextField from "@mui/material/TextField";
+import Box from "@mui/material/Box";
+import Container from "@mui/material/Container";
 import { blueGrey } from "@mui/material/colors";
-import { createTheme, ThemeProvider } from '@mui/material/styles';
-import Image from 'next/image';
+import { createTheme, ThemeProvider } from "@mui/material/styles";
+import Image from "next/image";
 import logo from "/public/EVENT logo.svg";
-import Slide from '@mui/material/Slide';
-import MailComponent from './VerifyEmail';
-import Switch from '@mui/material/Switch';
-import FormGroup from '@mui/material/FormGroup';
-import FormControlLabel from '@mui/material/FormControlLabel';
-import FormControl from '@mui/material/FormControl';
-import Select, { SelectChangeEvent } from '@mui/material/Select';
-import InputLabel from '@mui/material/InputLabel';
-import MenuItem from '@mui/material/MenuItem';
-import OutlinedInput from '@mui/material/OutlinedInput';
-import IconButton from '@mui/material/IconButton';
-import InputAdornment from '@mui/material/InputAdornment';
-import Visibility from '@mui/icons-material/Visibility';
-import VisibilityOff from '@mui/icons-material/VisibilityOff';
-import Link from '@mui/material/Link';
-import GoogleIcon from '@mui/icons-material/Google';
-import FacebookIcon from '@mui/icons-material/Facebook';
-import Divider from '@mui/material/Divider';
-import Chip from '@mui/material/Chip';
-import { styled } from '@mui/material/styles';
-import InputBase from '@mui/material/InputBase';
+import Slide from "@mui/material/Slide";
+import MailComponent from "./VerifyEmail";
+import Switch from "@mui/material/Switch";
+import FormGroup from "@mui/material/FormGroup";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import FormControl from "@mui/material/FormControl";
+import Select, { SelectChangeEvent } from "@mui/material/Select";
+import InputLabel from "@mui/material/InputLabel";
+import MenuItem from "@mui/material/MenuItem";
+import OutlinedInput from "@mui/material/OutlinedInput";
+import IconButton from "@mui/material/IconButton";
+import InputAdornment from "@mui/material/InputAdornment";
+import Visibility from "@mui/icons-material/Visibility";
+import VisibilityOff from "@mui/icons-material/VisibilityOff";
+import Link from "@mui/material/Link";
+import GoogleIcon from "@mui/icons-material/Google";
+import FacebookIcon from "@mui/icons-material/Facebook";
+import Divider from "@mui/material/Divider";
+import Chip from "@mui/material/Chip";
+import { styled } from "@mui/material/styles";
+import InputBase from "@mui/material/InputBase";
 import { form } from "../components/FormDataInterface";
 import { getLocations } from "../../actions";
 
 const theme = createTheme({
   palette: {
     background: {
-      default: blueGrey['A100'],
+      default: blueGrey["A100"],
     },
   },
 });
@@ -47,25 +55,24 @@ interface Location {
 }
 
 const WrappedLabel = styled(InputBase)(({ theme }) => ({
-  'label + &': {
+  "label + &": {
     marginTop: theme.spacing(3),
   },
-  '& .MuiInputBase-input': {
+  "& .MuiInputBase-input": {
     borderRadius: 4,
-    position: 'relative',
+    position: "relative",
     backgroundColor: (theme.vars ?? theme).palette.background.paper,
-    border: '1px solid #ced4da',
+    border: "1px solid #ced4da",
     fontSize: 16,
-    padding: '16.5px 26px 16.5px 12px',
-    transition: theme.transitions.create(['border-color', 'box-shadow']),
-    '&:focus': {
+    padding: "16.5px 26px 16.5px 12px",
+    transition: theme.transitions.create(["border-color", "box-shadow"]),
+    "&:focus": {
       borderRadius: 4,
-      borderColor: '#80bdff',
-      boxShadow: '0 0 0 0.2rem rgba(0,123,255,.25)',
+      borderColor: "#80bdff",
+      boxShadow: "0 0 0 0.2rem rgba(0,123,255,.25)",
     },
   },
 }));
-
 
 export default function UserForm() {
   const outlinedPasswordId = useId();
@@ -89,7 +96,7 @@ export default function UserForm() {
       } else {
         console.error(result.error);
         setDisabledId("location-select");
-      };
+      }
     })();
     return;
   }, []);
@@ -102,7 +109,8 @@ export default function UserForm() {
   const [isVisible, setIsVisible] = useState<boolean>(false);
   const [showPassword, setShowPassword] = useState<boolean>(false);
 
-  const handleClickShowPassword = () => setShowPassword((show: boolean) => !show);
+  const handleClickShowPassword = () =>
+    setShowPassword((show: boolean) => !show);
 
   const handleMouseDownPassword = (event: MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
@@ -175,15 +183,38 @@ export default function UserForm() {
 
   return (
     <ThemeProvider theme={theme}>
-      <Slide direction="right" in={slide} timeout={{
-        enter: 0,
-        exit: 300,
-      }} mountOnEnter unmountOnExit>
-
-        <Container maxWidth="xs" sx={{
-          bgcolor: 'white', borderRadius: 2, boxShadow: 4, p: 4, my: { sm: 2.5, md: 4, lg: 5 }
-        }}>
-          <Box component="form" ref={inputRef} onSubmit={handleSubmit} sx={{ mt: 4, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2 }}>
+      <Slide
+        direction="right"
+        in={slide}
+        timeout={{
+          enter: 0,
+          exit: 300,
+        }}
+        mountOnEnter
+        unmountOnExit
+      >
+        <Container
+          maxWidth="xs"
+          sx={{
+            bgcolor: "white",
+            borderRadius: 2,
+            boxShadow: 4,
+            p: 4,
+            my: { sm: 2.5, md: 4, lg: 5 },
+          }}
+        >
+          <Box
+            component="form"
+            ref={inputRef}
+            onSubmit={handleSubmit}
+            sx={{
+              mt: 4,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              gap: 2,
+            }}
+          >
             <Image
               src={logo}
               sizes="100vw"
@@ -191,32 +222,55 @@ export default function UserForm() {
               style={{
                 objectFit: "cover",
                 margin: "auto",
-                width: '100%',
-                height: 'auto',
+                width: "100%",
+                height: "auto",
               }}
               loading="eager"
             />
             <Typography variant="h5">Creați cont nou</Typography>
             <FormGroup>
-
-              <Box sx={{ justifyContent: 'center', '& > .MuiFormControl-root': { py: 1 } }}>
+              <Box
+                sx={{
+                  justifyContent: "center",
+                  "& > .MuiFormControl-root": { py: 1 },
+                }}
+              >
                 <FormControl fullWidth>
-                  <TextField label="Username" name="username" value={formData.username} onChange={handleChange} required fullWidth />
+                  <TextField
+                    label="Username"
+                    name="username"
+                    value={formData.username}
+                    onChange={handleChange}
+                    required
+                    fullWidth
+                  />
                 </FormControl>
                 <FormControl fullWidth>
-                  <TextField label="Email" name="email" type="email" value={formData.email} onChange={handleChange} required fullWidth />
+                  <TextField
+                    label="Email"
+                    name="email"
+                    type="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    required
+                    fullWidth
+                  />
                 </FormControl>
 
                 <FormControl variant="outlined" fullWidth>
-                  <InputLabel required htmlFor={`${outlinedPasswordId}-input`}>Password</InputLabel>
+                  <InputLabel required htmlFor={`${outlinedPasswordId}-input`}>
+                    Password
+                  </InputLabel>
                   <OutlinedInput
                     id={`${outlinedPasswordId}-input`}
-                    type={showPassword ? 'text' : 'password'}
+                    type={showPassword ? "text" : "password"}
                     endAdornment={
                       <InputAdornment position="end">
                         <IconButton
                           aria-label={
-                            showPassword ? 'hide the password' : 'display the password'
+                            showPassword
+                              ? "hide the password"
+                              : "display the password"
                           }
                           onClick={handleClickShowPassword}
                           onMouseDown={handleMouseDownPassword}
@@ -236,7 +290,9 @@ export default function UserForm() {
                 </FormControl>
 
                 <FormControl fullWidth variant="standard">
-                  <InputLabel id="location-select-label" shrink>Locatia</InputLabel>
+                  <InputLabel id="location-select-label" shrink>
+                    Locatia
+                  </InputLabel>
                   <Select
                     name="location"
                     labelId="location-select-label"
@@ -250,7 +306,9 @@ export default function UserForm() {
                       <em>Unknown</em>
                     </MenuItem>
                     {locations.map((item) => (
-                      <MenuItem key={item.id} value={item.id}>{item.name}</MenuItem>
+                      <MenuItem key={item.id} value={item.id}>
+                        {item.name}
+                      </MenuItem>
                     ))}
                   </Select>
                 </FormControl>
@@ -258,10 +316,7 @@ export default function UserForm() {
                 <FormControl fullWidth>
                   <FormControlLabel
                     control={
-                      <Switch
-                        checked={isVisible}
-                        onChange={handleToggle}
-                      />
+                      <Switch checked={isVisible} onChange={handleToggle} />
                     }
                     label="Eu sunt un angajat"
                   />
@@ -278,22 +333,29 @@ export default function UserForm() {
                       label="User role"
                       onChange={handleRole}
                     >
-                      <MenuItem value={'lead'}>Lead Planner</MenuItem>
-                      <MenuItem value={'coord'}>Coordinator</MenuItem>
-                      <MenuItem value={'out'}>Outsource Provider</MenuItem>
+                      <MenuItem value={"lead"}>Lead Planner</MenuItem>
+                      <MenuItem value={"coord"}>Coordinator</MenuItem>
+                      <MenuItem value={"out"}>Outsource Provider</MenuItem>
                     </Select>
                   </FormControl>
                 )}
               </Box>
             </FormGroup>
-            <Divider sx={{ width: '100%' }}>
+            <Divider sx={{ width: "100%" }}>
               <Chip label="or" size="small" />
             </Divider>
-            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, minWidth: '100' }}>
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+                gap: 2,
+                minWidth: "100",
+              }}
+            >
               <Button
                 fullWidth
                 variant="outlined"
-                onClick={() => alert('Continue with Google')}
+                onClick={() => alert("Continue with Google")}
                 startIcon={<GoogleIcon />}
               >
                 Continue with Google
@@ -301,20 +363,34 @@ export default function UserForm() {
               <Button
                 fullWidth
                 variant="outlined"
-                onClick={() => alert('Continue with Facebook')}
+                onClick={() => alert("Continue with Facebook")}
                 startIcon={<FacebookIcon />}
               >
                 Continue with Facebook
               </Button>
             </Box>
-            <Button type="submit" variant="contained" color="primary" fullWidth disabled={authButton}>Înregistrare</Button>
+            <Button
+              type="submit"
+              variant="contained"
+              color="primary"
+              fullWidth
+              disabled={authButton}
+            >
+              Înregistrare
+            </Button>
             <Typography variant="caption">
-              By creating an account, you agree to the <Link href="#">EVENT Terms of Service</Link>. For more information about EVENT{"'"}s privacy practices, see the <Link href="#">EVENT Privacy Statement</Link>.
+              By creating an account, you agree to the{" "}
+              <Link href="#">EVENT Terms of Service</Link>. For more information
+              about EVENT{"'"}s privacy practices, see the{" "}
+              <Link href="#">EVENT Privacy Statement</Link>. Get back to{" "}
+              <Link href="/login">login.</Link>
             </Typography>
           </Box>
         </Container>
-      </Slide >
-      {isMailSent ? (<MailComponent trigger={VerifyEmail} formData={formData} />) : (
+      </Slide>
+      {isMailSent ? (
+        <MailComponent trigger={VerifyEmail} formData={formData} />
+      ) : (
         <></>
       )}
     </ThemeProvider>

@@ -8,7 +8,7 @@ import LinearProgress, {
 } from "@mui/material/LinearProgress";
 import { registerUser } from "../../actions";
 import CustomizedSnackbar from "@/app/(main)/components/SnackComponent";
-import { redirect } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { form } from "../components/FormDataInterface";
 
 interface MailComponentProps {
@@ -20,6 +20,7 @@ export default function MailComponent({
   trigger,
   formData,
 }: MailComponentProps) {
+  const router = useRouter();
   const [snackbarOpen, setSnackbarOpen] = useState<boolean>(false);
   const [errormessage, setErrMsg] = useState<string>("");
 
@@ -37,21 +38,21 @@ export default function MailComponent({
         console.log("Sending data: ", formData);
         const result = await registerUser(formData);
         if (result.success) {
-          redirect("/dashboard");
+          router.push("/dashboard");
         } else {
           setErrMsg(result.error.message);
           setSnackbarOpen(true);
-          console.error(result.error);
+          console.error("An error occured: ", result.error);
         }
       })();
-      return redirect("/dashboard");
+      return router.push("/dashboard");
     } else {
       const interval = setInterval(() => {
         setCount((prevCount: number) => prevCount + 1);
       }, 750);
       return () => clearInterval(interval);
     }
-  }, [formData, stop]);
+  }, [formData, stop, router]);
 
   return (
     <Slide
