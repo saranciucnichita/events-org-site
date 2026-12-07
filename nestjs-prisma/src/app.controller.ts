@@ -6,6 +6,7 @@ import {
   Body,
   Put,
   Delete,
+  ParseIntPipe,
 } from '@nestjs/common';
 import { UserService } from './user.service.js';
 import { User as UserModel } from './generated/prisma/client.js';
@@ -16,12 +17,14 @@ import { AuthGuard } from '@nestjs/passport';
 import { AuthService } from './auth.service.js';
 import { hash } from 'bcrypt';
 import { UpdateUserDto } from './updateuser.dto.js';
+import { UpdateEventDto } from './updateevent.dto.js';
 import { LocationService } from './location.service.js';
 import { CreateUserDto } from './createuser.dto.js';
 import { EventService } from './event.service.js';
 import { Event as EventModel } from './generated/prisma/client.js';
 import { Event_categoriesService } from './event_categories.service.js';
-import { Event_categoriesModel } from './generated/prisma/models.js';
+import { Event_categoriesModel, UserCreateNestedOneWithoutClientEventsInput } from './generated/prisma/models.js';
+import { status_types } from './generated/prisma/enums.js';
 
 @Controller()
 export class AppController {
@@ -116,17 +119,24 @@ export class AppController {
     return user;
   }
 
-  @Put('update/:id')
+  @Put('update-user/:id')
   async updateUser(
-    @Param('id') id: string,
-    @Body() updateuser: UpdateUserDto,
+    @Param('id', ParseIntPipe) id: number,
+    @Body() updateUser: UpdateUserDto,
   ): Promise<UserModel> {
-    return this.UserService.updateUser({
-      where: { id: Number(id) },
-      data: updateuser,
-    });
+  const data = { ...updateUser };
+
+  if (data.password) {
+    data.password = await hash(data.password, 10);
+  } else {
+    delete data.password;
   }
 
+  return this.UserService.updateUser({
+    where: { id },
+    data,
+  });
+}
   // Location
   @Post('location')
   async signupLocation(@Body() location: { name: string }): Promise<any> {
@@ -172,9 +182,48 @@ export class AppController {
     }});
   }
 
+  @Post('event')
+  async postEvent(@Body() data: { clientid: number; name: string; address: string; locationId?: number; startTime?: Date; duration?: number; status: status_types; estimatedBudget?: number; categoryId?: number; organizerId?: number, user: UserCreateNestedOneWithoutClientEventsInput}): Promise<EventModel> {
+    return this.EventService.createEvent(data);
+  }
+  // Invoke-RestMethod -Uri "http://localhost:4000/event" -Method Post -Body '{"clientId": 2, "name": "TestEvent1", "address": "str. Puskin, 21", "locationId": 2, "duration": 76, "status": "cancelled", "estimatedBudget": 7000, "categoryId": 1, "organizerId": 4, "startTime": "2025-07-23T14:23:00Z"}' -ContentType "application/json" ISO-8601 DateTime
+
+
+  @Delete('event/:id')
+  async deleteEvent(@Param('id') id: string): Promise<EventModel> {
+    return this.EventService.deleteEvent({ id: Number(id) });
+  }
+
+  @Put('update-event/:id')
+  async updateEvent(
+    @Param('id') id: string,
+    @Body() updateEvent: UpdateEventDto,
+  ): Promise<EventModel> {
+    return this.EventService.updateEvent({
+      where: { id: Number(id) },
+      data: updateEvent,
+    });
+  }
+
   // Event categories
-    @Get('event-categories')
+  @Get('categories')
   async getEventCategories(): Promise<Event_categoriesModel[]> {
     return this.Event_categoriesService.event_categories({});
+  }
+
+  @Delete("category/:id")
+  async deleteCategory(@Param("id") id: string): Promise<Event_categoriesModel> {
+    return this.Event_categoriesService.deleteCategory({ id: Number(id) });
+  }
+
+  @Post("category")
+  async addCategory(@Body() data: { name: string }): Promise<Event_categoriesModel> {
+    return this.Event_categoriesService.addCategory(data);
+  }
+
+// Statuses
+  @Get('statuses')
+  getEventStatuses(): status_types[] {
+    return Object.values(status_types);
   }
 }

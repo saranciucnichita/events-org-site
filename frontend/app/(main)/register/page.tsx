@@ -38,7 +38,7 @@ import Divider from "@mui/material/Divider";
 import Chip from "@mui/material/Chip";
 import { styled } from "@mui/material/styles";
 import InputBase from "@mui/material/InputBase";
-import { form } from "../components/FormDataInterface";
+import { formclear } from "../components/FormDataInterface";
 import { getLocations } from "../../actions";
 
 const theme = createTheme({
@@ -77,7 +77,7 @@ const WrappedLabel = styled(InputBase)(({ theme }) => ({
 export default function UserForm() {
   const outlinedPasswordId = useId();
 
-  const [formData, setFormData] = useState<form>({
+  const [formData, setFormData] = useState<formclear>({
     username: "",
     email: "",
     role: "",
@@ -287,6 +287,7 @@ export default function UserForm() {
                     onChange={handleChange}
                     required
                   />
+                  {"Cel puțin 8 simboluri"}
                 </FormControl>
 
                 <FormControl fullWidth variant="standard">

@@ -1,7 +1,7 @@
 import "dotenv/config";
 import { PrismaMariaDb } from "@prisma/adapter-mariadb";
 import { PrismaClient } from "../dist/generated/prisma/client.js";
-
+import { hash } from "bcrypt";
 const adapter = new PrismaMariaDb({
       host: 'localhost',
       port: 3306,
@@ -20,6 +20,16 @@ await prisma.event_categories.createMany({
     { name: 'Wedding' },
     { name: 'Gala' },
     { name: 'Funeral' },
+  ],
+  skipDuplicates: true,
+});
+
+await prisma.user.createMany({
+  data: [
+    { username: 'SaranciucNichita', email: 'saranciucnichita@gmail.com', 'password': await hash('saranciucnichita', 10), 'locationId': 2 },
+    { username: 'IonPopescu', email: 'ionpopescu@usarb.md', 'password': await hash('ionpopescu', 10), 'locationId': 4, 'role': 'coord' },
+    { username: 'Sergiu', email: 'sergiu@gmail.com', 'password': await hash('sergiu123', 10), 'locationId': 3 },
+    { username: 'Ecaterina', email: 'ecaterina@outlook.com', 'password': await hash('ecaterinaabc', 10), 'locationId': 4, 'role': 'lead' },
   ],
   skipDuplicates: true,
 });

@@ -24,7 +24,6 @@ import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
 import { uploadImageAction } from "../../uploadImageAction";
 import { useRouter } from "next/navigation";
-import BasicSelect from "./import-dynamic-select-test";
 import SpeedDialIcon from "@mui/material/SpeedDialIcon";
 
 type DialogType = "details" | "modify" | "delete" | "add" | null;
@@ -69,7 +68,7 @@ export default function DashboardClient({ user, events }: { user: form, events: 
     <>
       <TopBar LoggedIn />
       <Box sx={{ padding: "2rem", marginTop: "64px" }}>       
-        <Card sx={{ maxWidth: 275, mx: "auto" }}>
+        <Card sx={{ maxWidth: "fit-content", mx: "auto" }}>
           <Grid container>
             <Grid>
               <CardContent>
@@ -167,13 +166,13 @@ export default function DashboardClient({ user, events }: { user: form, events: 
       >
         {activeDialog === "details" && (
           <>
-            <DialogTitle>Account Details</DialogTitle>
+            <DialogTitle>Cont detalii:</DialogTitle>
             <DialogContent dividers>
               <Typography>Username: {user.username}</Typography>
               <Typography>Email: {user.email}</Typography>
               <Typography>Rol: {user.role || "Client"}</Typography>
               {user.locationId && (
-                <Typography>Locatia: {user.location?.name}</Typography>
+                <Typography>Locația: {user.location?.name}</Typography>
               )}
             </DialogContent>
             <DialogActions>
@@ -207,18 +206,13 @@ export default function DashboardClient({ user, events }: { user: form, events: 
             <DialogTitle>Atenție!</DialogTitle>
             <DialogContent dividers>
               <Typography>Sunteți siguri?</Typography>
+              <Typography variant="button">Daca aveti evenimente in lista, nu puteți sa ștergeți</Typography>
             </DialogContent>
             <DialogActions>
               <Button onClick={handleClose} variant="contained">Nu</Button>
-              <Button onClick={() => handleDelete(user.id)} color="error">Da, șterge contul meu</Button>
+              <Button disabled={events.length !== 0} onClick={() => handleDelete(user.id)} color="error">Da, șterge contul meu</Button>
             </DialogActions>
           </>
-        )}
-
-        {activeDialog === "add" && (
-        <>
-          <BasicSelect />
-        </>
         )}
       </Dialog>
     </>

@@ -28,4 +28,16 @@ export class Event_categoriesService {
       orderBy,
     });
   }
+
+  async addCategory(data: Prisma.Event_categoriesCreateInput): Promise<Event_categories> {
+    return this.prisma.event_categories.create({
+      data,
+    });
+  }
+  
+    async deleteCategory(where: Prisma.Event_categoriesWhereUniqueInput): Promise<Event_categories> {
+      return this.prisma.event_categories.delete({
+        where,
+      });
+    }
 }

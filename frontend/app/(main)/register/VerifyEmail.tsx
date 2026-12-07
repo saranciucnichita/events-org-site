@@ -9,11 +9,11 @@ import LinearProgress, {
 import { registerUser } from "../../actions";
 import CustomizedSnackbar from "@/app/(main)/components/SnackComponent";
 import { useRouter } from "next/navigation";
-import { form } from "../components/FormDataInterface";
+import { formclear } from "../components/FormDataInterface";
 
 interface MailComponentProps {
   trigger: Dispatch<React.SetStateAction<boolean>>;
-  formData: form;
+  formData: formclear;
 }
 
 export default function MailComponent({
@@ -45,7 +45,7 @@ export default function MailComponent({
           console.error("An error occured: ", result.error);
         }
       })();
-      return router.push("/dashboard");
+      return;
     } else {
       const interval = setInterval(() => {
         setCount((prevCount: number) => prevCount + 1);

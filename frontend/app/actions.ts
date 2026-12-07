@@ -1,8 +1,9 @@
 "use server";
 import { cookies } from "next/headers";
-import { form, eventdata } from "./(main)/components/FormDataInterface";
+import { form, formclear, eventdata } from "./(main)/components/FormDataInterface";
+import { redirect } from "next/navigation";
 
-export async function registerUser(formData: form) {
+export async function registerUser(formData: formclear) {
   try {
     const response = await fetch("http://localhost:4000/user", {
       method: "POST",
@@ -111,6 +112,9 @@ export async function getAccountData(): Promise<form | null> {
     }
   } catch (error) {
     console.error("Account data retrieval failed: ", error);
+    if (error instanceof AggregateError) {
+      redirect("/");
+    }
     return null;
   }
 }
@@ -208,6 +212,46 @@ export async function getCompanyWorkers(): Promise<Array<number>> {
       const data = await response.json();
       const ids = Array.isArray(data) ? data : data.data || [];
       return ids;
+    }
+    const err = await response.json();
+    console.error("Server error response: ", response.status, err);
+  } catch (error) {
+    console.error("Network error on server: ", error);
+  }
+  return [];
+}
+
+export async function getEventCategories(): Promise<Location[]> {
+  try {
+    const response = await fetch("http://localhost:4000/categories", {
+      method: "GET",
+      headers: { "Content-Type": "application/json" },
+    });
+
+    if (response.ok) {
+      const data = await response.json();
+      const categories = Array.isArray(data) ? data : data.data || [];
+      return categories;
+    }
+    const err = await response.json();
+    console.error("Server error response: ", response.status, err);
+  } catch (error) {
+    console.error("Network error on server: ", error);
+  }
+  return [];
+}
+
+export async function getStatuses(): Promise<Location[]> {
+  try {
+    const response = await fetch("http://localhost:4000/statuses", {
+      method: "GET",
+      headers: { "Content-Type": "application/json" },
+    });
+
+    if (response.ok) {
+      const data = await response.json();
+      const statuses = Array.isArray(data) ? data : data.data || [];
+      return statuses;
     }
     const err = await response.json();
     console.error("Server error response: ", response.status, err);

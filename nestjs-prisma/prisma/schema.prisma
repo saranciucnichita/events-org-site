@@ -3,6 +3,10 @@ generator client {
   output   = "../src/generated/prisma"
 }
 
+generator prismaClassGenerator {
+    provider = "prisma-class-generator"
+}
+
 datasource db {
   provider = "mysql"
 }

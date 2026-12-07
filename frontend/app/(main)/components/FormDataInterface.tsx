@@ -17,6 +17,14 @@ export interface form {
   location?: raw | null;
 };
 
+export interface formclear {
+  username: string;
+  email: string;
+  role?: string;
+  password: string;
+  locationId?: number | string;
+};
+
 export interface eventdata {
   id: number;
   clientId: number;
@@ -32,4 +40,17 @@ export interface eventdata {
   organizer: username; 
   category: raw;
   location: raw;
+};
+
+export interface eventclear {
+  clientId: number;
+  organizerId?: number | string;
+  categoryId?: number | string;
+  name: string;
+  address: string;
+  locationId: number;
+  startTime: Date;
+  duration: number;
+  status: string;
+  estimatedBudget: number;
 };
