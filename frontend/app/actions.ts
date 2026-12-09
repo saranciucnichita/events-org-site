@@ -1,11 +1,17 @@
 "use server";
 import { cookies } from "next/headers";
-import { form, formclear, eventdata } from "./(main)/components/FormDataInterface";
+import {
+  form,
+  formclear,
+  eventdata,
+} from "./(main)/components/FormDataInterface";
 import { redirect } from "next/navigation";
+
+const PORT: number = 4000;
 
 export async function registerUser(formData: formclear) {
   try {
-    const response = await fetch("http://localhost:4000/user", {
+    const response = await fetch(`http://localhost:${PORT}/user`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(formData),
@@ -35,7 +41,7 @@ export async function registerUser(formData: formclear) {
 
 export async function loginUser(loginData: { username: string; pass: string }) {
   try {
-    const response = await fetch("http://localhost:4000/auth/login", {
+    const response = await fetch(`http://localhost:${PORT}/auth/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(loginData),
@@ -68,9 +74,13 @@ interface Location {
   name: string;
 }
 
-export async function getLocations(): Promise<{success: boolean; data?: Array<Location>; error?: unknown; }> {
+export async function getLocations(): Promise<{
+  success: boolean;
+  data?: Array<Location>;
+  error?: unknown;
+}> {
   try {
-    const response = await fetch("http://localhost:4000/locations", {
+    const response = await fetch(`http://localhost:${PORT}/locations`, {
       method: "GET",
       headers: { "Content-Type": "application/json" },
     });
@@ -95,7 +105,7 @@ export async function getAccountData(): Promise<form | null> {
     const token = cookieStore.get("auth_token")?.value;
     if (!token) return null;
     else {
-      const response = await fetch("http://localhost:4000/me", {
+      const response = await fetch(`http://localhost:${PORT}/me`, {
         method: "GET",
         headers: {
           Authorization: `Bearer ${token}`,
@@ -121,7 +131,7 @@ export async function getAccountData(): Promise<form | null> {
 
 export async function requestDelete(id: number) {
   try {
-    const response = await fetch(`http://localhost:4000/user/${id}`, {
+    const response = await fetch(`http://localhost:${PORT}/user/${id}`, {
       method: "DELETE",
       headers: { "Content-Type": "application/json" },
     });
@@ -168,7 +178,7 @@ export async function getAccountData() {
     if (error instanceof AggregateError) {
       const reasons = error.errors.map((e) => e.message || e.code).join(", ");
       console.error("Network AggregateError:", error.errors);
-      throw new Error(`Cannot reach backend at port 4000: ${reasons}`);
+      throw new Error(`Cannot reach backend at port ${PORT}: ${reasons}`);
     }
 
     console.error("getAccountData failed:", error);
@@ -182,7 +192,7 @@ export async function getAccountData() {
 export async function getEventsByUser(clientId: number): Promise<eventdata[]> {
   try {
     const response = await fetch(
-      `http://localhost:4000/events/user/${clientId}`,
+      `http://localhost:${PORT}/events/user/${clientId}`,
       {
         method: "GET",
         headers: { "Content-Type": "application/json" },
@@ -203,7 +213,7 @@ export async function getEventsByUser(clientId: number): Promise<eventdata[]> {
 
 export async function getCompanyWorkers(): Promise<Array<number>> {
   try {
-    const response = await fetch("http://localhost:4000/company-members", {
+    const response = await fetch(`http://localhost:${PORT}/company-members`, {
       method: "GET",
       headers: { "Content-Type": "application/json" },
     });
@@ -223,7 +233,7 @@ export async function getCompanyWorkers(): Promise<Array<number>> {
 
 export async function getEventCategories(): Promise<Location[]> {
   try {
-    const response = await fetch("http://localhost:4000/categories", {
+    const response = await fetch(`http://localhost:${PORT}/categories`, {
       method: "GET",
       headers: { "Content-Type": "application/json" },
     });
@@ -243,7 +253,7 @@ export async function getEventCategories(): Promise<Location[]> {
 
 export async function getStatuses(): Promise<Location[]> {
   try {
-    const response = await fetch("http://localhost:4000/statuses", {
+    const response = await fetch(`http://localhost:${PORT}/statuses`, {
       method: "GET",
       headers: { "Content-Type": "application/json" },
     });

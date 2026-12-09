@@ -38,6 +38,11 @@ type DialogType = "details" | "modify" | "delete" | "add" | null;
   };
 
 export default function DashboardClient({ user, events }: { user: form, events: eventdata[] }) {
+  /** Log received data to browser
+    useEffect(() => {
+    console.log(user);
+  }, [user])*/
+
   const router = useRouter();
   const [activeDialog, setActiveDialog] = useState<DialogType>(null);
 
@@ -128,10 +133,10 @@ export default function DashboardClient({ user, events }: { user: form, events: 
           {events.map((event) => (
             <Grid size={{ xs: 12, sm: 6, md: 4 }} key={event.id}>
               <EventOrganizationCard
-                category={event.category.name ?? "Fara categorie"}
-                town={event.location.name ?? event.address}
+                category={event.category?.name ?? "Fara categorie"}
+                town={event.location?.name ?? event.address}
                 name={event.name}
-                organizer={event?.organizer.username ?? "Nu disponibil"}
+                organizer={event.organizer?.username ?? "Nu disponibil"}
                 startTime={new Date(event.startTime).toLocaleString("ru-RU", {
                   dateStyle: "medium",
                   timeStyle: "short",

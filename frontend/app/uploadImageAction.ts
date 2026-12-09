@@ -3,7 +3,10 @@ import { mkdir, writeFile } from "fs/promises";
 import path from "path";
 import { Buffer } from "buffer";
 
-export async function uploadImageAction(formData: FormData, id: number): Promise<string | null> {
+export async function uploadImageAction(
+  formData: FormData,
+  id: number,
+): Promise<string | null> {
   const file = formData.get("file") as File;
   if (!file?.size) return null;
   const bytes = await file.arrayBuffer();

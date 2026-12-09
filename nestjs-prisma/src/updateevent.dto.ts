@@ -5,17 +5,17 @@ import {
   Min,
   Max,
   IsNumber,
-IsDate,
-IsDecimal
-} from 'class-validator';
-import { Type } from 'class-transformer';
-import { status_types } from './generated/prisma/enums.js';
-import { PartialType } from '@nestjs/mapped-types';
+  IsDate,
+  IsDecimal,
+} from "class-validator";
+import { Type } from "class-transformer";
+import { status_types } from "./generated/prisma/enums.js";
+import { PartialType } from "@nestjs/mapped-types";
 import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
 
 export class UpdateEventDto {
   @ApiPropertyOptional({ type: Number })
-  @IsNumber()
+  @IsInt()
   clientId?: number;
 
   @ApiPropertyOptional({ type: String })
@@ -26,18 +26,18 @@ export class UpdateEventDto {
   @IsString()
   address?: string;
 
-  @ApiPropertyOptional({ type: Number })
+  @ApiPropertyOptional({ type: Number, nullable: true })
   @IsOptional()
-  @IsNumber()
+  @IsInt()
   locationId?: number | null;
 
   @ApiPropertyOptional({ type: Date })
   @IsDate()
   startTime?: Date = new Date();
 
-  @ApiPropertyOptional({ type: Number })
+  @ApiPropertyOptional({ type: Number, nullable: true })
   @IsOptional()
-  @IsNumber()
+  @IsInt()
   duration?: number | null;
 
   @ApiProperty({
@@ -49,18 +49,18 @@ export class UpdateEventDto {
   @IsString()
   status?: status_types;
 
-  @ApiPropertyOptional({ type: Number })
+  @ApiPropertyOptional({ type: Number, nullable: true })
   @IsDecimal()
   @IsOptional()
   estimatedBudget?: number | null;
 
-  @ApiPropertyOptional({ type: Number })
+  @ApiPropertyOptional({ type: Number, nullable: true })
   @IsOptional()
-  @IsNumber()
+  @IsInt()
   categoryId?: number | null;
 
-  @ApiPropertyOptional({ type: Number })
+  @ApiPropertyOptional({ type: Number, nullable: true })
   @IsOptional()
-  @IsNumber()
+  @IsInt()
   organizerId?: number | null;
 }

@@ -7,28 +7,30 @@ import {
   IsNumber,
   IsNotEmpty,
   MinLength,
-  IsEmail
-} from 'class-validator';
-import { Type } from 'class-transformer';
+  IsEmail,
+} from "class-validator";
+import { Type } from "class-transformer";
 import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
 
 export class UpdateUserDto {
   @ApiPropertyOptional({ type: String })
   @IsString()
-  username?: string | undefined;
+  @IsOptional()
+  username?: string;
 
   @ApiPropertyOptional({ type: String })
   @IsEmail()
+  @IsOptional()
   email?: string;
 
-  @ApiPropertyOptional({ type: String })
+  @ApiPropertyOptional({ type: String, nullable: true })
   @IsOptional()
   @IsString()
   role?: string | null;
 
-  @ApiPropertyOptional({ type: Number })
+  @ApiPropertyOptional({ type: Number, nullable: true })
   @IsOptional()
-  @IsNumber()
+  @IsInt()
   locationId?: number | null;
 
   @ApiPropertyOptional({ type: String })

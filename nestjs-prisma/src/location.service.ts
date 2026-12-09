@@ -1,6 +1,6 @@
-import { Injectable, ConflictException } from '@nestjs/common';
-import { PrismaService } from './prisma.service.js';
-import { Location, Prisma } from './generated/prisma/client.js';
+import { Injectable, ConflictException } from "@nestjs/common";
+import { PrismaService } from "./prisma.service.js";
+import { Location, Prisma } from "./generated/prisma/client.js";
 
 @Injectable()
 export class LocationService {
@@ -38,12 +38,12 @@ export class LocationService {
       });
     } catch (e) {
       if (e instanceof Prisma.PrismaClientKnownRequestError) {
-        if (e.code === 'P2002') {
+        if (e.code === "P2002") {
           console.log(
-            'There is a unique constraint violation, a new location cannot be added with this data',
+            "There is a unique constraint violation, a new location cannot be added with this data",
           );
           throw new ConflictException(
-            'Location already exists. Please, add other location.',
+            "Location already exists. Please, add other location.",
           );
         }
       }

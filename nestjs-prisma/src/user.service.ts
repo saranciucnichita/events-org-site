@@ -1,6 +1,10 @@
-import { Injectable, ConflictException, InternalServerErrorException } from '@nestjs/common';
-import { PrismaService } from './prisma.service.js';
-import { User, Prisma } from './generated/prisma/client.js';
+import {
+  Injectable,
+  ConflictException,
+  InternalServerErrorException,
+} from "@nestjs/common";
+import { PrismaService } from "./prisma.service.js";
+import { User, Prisma } from "./generated/prisma/client.js";
 
 @Injectable()
 export class UserService {
@@ -42,16 +46,16 @@ export class UserService {
       });
     } catch (e) {
       if (e instanceof Prisma.PrismaClientKnownRequestError) {
-        if (e.code === 'P2002') {
+        if (e.code === "P2002") {
           console.log(
-            'There is a unique constraint violation, a new user cannot be created with this data',
+            "There is a unique constraint violation, a new user cannot be created with this data",
           );
           throw new ConflictException(
-            'User already exists. Please, use other username or email.',
+            "User already exists. Please, use other username or email.",
           );
         }
       }
-      throw new InternalServerErrorException('Database operation failed');
+      throw new InternalServerErrorException("Database operation failed");
     }
   }
 
