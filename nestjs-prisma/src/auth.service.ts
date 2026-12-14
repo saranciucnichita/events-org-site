@@ -28,7 +28,7 @@ export class AuthService {
     return null;
   }
 
-  async login(user: any): Promise<{ access_token: string; }> {
+  async login(user: any): Promise<{ access_token: string }> {
     const payload = { username: user.username, sub: user.id, role: user.role };
     return {
       access_token: this.jwtService.sign(payload),

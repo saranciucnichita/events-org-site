@@ -67,13 +67,16 @@ export default function MailComponent({
     >
       <Container
         maxWidth="xs"
-        sx={{
-          bgcolor: "white",
+          sx={(theme) => ({
+            bgcolor: '#ffffff',
+            ...theme.applyStyles('dark', {
+              bgcolor: '#1e1e2f',
+            }),
           borderRadius: 2,
           boxShadow: 4,
           p: 4,
           my: 10,
-        }}
+        })}
       >
         <Typography variant="h5" className="py-6">
           Confirm your mail. Please follow the link from your inbox.

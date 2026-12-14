@@ -7,7 +7,7 @@ import {
   Put,
   Delete,
   ParseIntPipe,
-  Request, UnauthorizedException, UseGuards
+  Request, UnauthorizedException, UseGuards, HttpCode
 } from "@nestjs/common";
 import { UserService } from "./user.service.js";
 import { User as UserModel } from "./generated/prisma/client.js";
@@ -42,8 +42,8 @@ export class AppController {
   // User
   @Get("user/:id")
   @ApiTags("User")
-  async getUserById(@Param("id") id: string): Promise<UserModel | null> {
-    return this.UserService.user({ id: Number(id) });
+  async getUserById(@Param("id", ParseIntPipe) id: number): Promise<UserModel | null> {
+    return this.UserService.user({ id });
   }
 
   @Get("users")
@@ -77,8 +77,9 @@ export class AppController {
 
   @Delete("user/:id")
   @ApiTags("User")
-  async deleteUser(@Param("id") id: string): Promise<UserModel> {
-    return this.UserService.deleteUser({ id: Number(id) });
+  @HttpCode(204)
+  async deleteUser(@Param("id", ParseIntPipe) id: number): Promise<void> {
+    await this.UserService.deleteUser({ id });
   }
 
   @Post("auth/login")
@@ -164,7 +165,7 @@ export class AppController {
 
   @Get("location/:id")
   @ApiTags("Location")
-  async getLocationNameByID(@Param("id") id: number): Promise<LocationModel[]> {
+  async getLocationNameByID(@Param("id", ParseIntPipe) id: number): Promise<LocationModel[]> {
     return this.LocationService.locations({
       where: {
         id: id,
@@ -175,18 +176,18 @@ export class AppController {
   // Event
   @Get("event/:id")
   @ApiTags("Event")
-  async getEventById(@Param("id") id: string): Promise<EventModel | null> {
-    return this.EventService.event({ id: Number(id) });
+  async getEventById(@Param("id", ParseIntPipe) id: number): Promise<EventModel | null> {
+    return this.EventService.event({ id });
   }
 
   @Get("events/user/:clientid")
   @ApiTags("Event")
   async getEventsByClient(
-    @Param("clientid") clientId: string,
+    @Param("clientid", ParseIntPipe) clientId: number,
   ): Promise<EventModel[]> {
     return this.EventService.events({
       where: {
-        clientId: Number(clientId),
+        clientId: clientId,
       },
       include: {
         category: true,
@@ -224,8 +225,9 @@ export class AppController {
 
   @Delete("event/:id")
   @ApiTags("Event")
-  async deleteEvent(@Param("id") id: string): Promise<EventModel> {
-    return this.EventService.deleteEvent({ id: Number(id) });
+  @HttpCode(204)
+  async deleteEvent(@Param("id", ParseIntPipe) id: number): Promise<EventModel> {
+    return this.EventService.deleteEvent({ id });
   }
 
   @Put("update-event/:id")
@@ -249,10 +251,11 @@ export class AppController {
 
   @Delete("category/:id")
   @ApiTags("Category")
+  @HttpCode(204)
   async deleteCategory(
-    @Param("id") id: string,
+    @Param("id", ParseIntPipe) id: number,
   ): Promise<Event_categoriesModel> {
-    return this.Event_categoriesService.deleteCategory({ id: Number(id) });
+    return this.Event_categoriesService.deleteCategory({ id });
   }
 
   @Post("category")

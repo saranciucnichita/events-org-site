@@ -55,6 +55,45 @@ async function main() {
     skipDuplicates: true,
   });
 
+  await prisma.event.createMany({
+    data: [
+      {
+        clientId: 1,
+        name: "Intalnirea la USARB",
+        address: "Universitarea USARB",
+        locationId: 2,
+        duration: 100,
+        status: "in_progress",
+        estimatedBudget: 3000,
+        categoryId: 4,
+        organizerId: 2,
+      },
+      {
+        clientId: 1,
+        name: 'Concert "Ziua nopții"',
+        address: "Teatrul Vasile Alecsandri",
+        locationId: 2,
+        duration: 120,
+        status: "cancelled",
+        estimatedBudget: 4000,
+        categoryId: 1,
+        organizerId: 3,
+      },
+      {
+        clientId: 1,
+        name: "Felicitarea",
+        address: "Acasa, str. Victoriei",
+        locationId: 4,
+        duration: 80,
+        status: "completed",
+        estimatedBudget: 5000,
+        categoryId: 3,
+        organizerId: 2,
+      },
+    ],
+    skipDuplicates: true,
+  });
+
   console.log({ result });
 }
 main()

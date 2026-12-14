@@ -19,25 +19,31 @@ import TopBar from "../components/Topbar";
 import { form, eventdata } from "../components/FormDataInterface";
 import LocationPinIcon from "@mui/icons-material/LocationPin";
 import { redirect } from "next/navigation";
-import { EventOrganizationCard } from "../dashboard-test/CardComponent";
-import IconButton from '@mui/material/IconButton';
-import Tooltip from '@mui/material/Tooltip';
+import { EventOrganizationCard } from "./CardComponent";
+import IconButton from "@mui/material/IconButton";
+import Tooltip from "@mui/material/Tooltip";
 import { uploadImageAction } from "../../uploadImageAction";
 import { useRouter } from "next/navigation";
 import SpeedDialIcon from "@mui/material/SpeedDialIcon";
 
 type DialogType = "details" | "modify" | "delete" | "add" | null;
 
-  const handleDelete = async(id: number) => {
-          console.log("Sending delete request: ", id);
-          const result = await requestDelete(id);
-          if (result.success) {
-            redirect("/");
-          } else console.error(result.error);
-    return;
-  };
+const handleDelete = async (id: number) => {
+  console.log("Sending delete request: ", id);
+  const result = await requestDelete(id);
+  if (result.success) {
+    redirect("/");
+  } else console.error(result.error);
+  return;
+};
 
-export default function DashboardClient({ user, events }: { user: form, events: eventdata[] }) {
+export default function DashboardClient({
+  user,
+  events,
+}: {
+  user: form;
+  events: eventdata[];
+}) {
   /** Log received data to browser
     useEffect(() => {
     console.log(user);
@@ -72,7 +78,7 @@ export default function DashboardClient({ user, events }: { user: form, events: 
   return (
     <>
       <TopBar LoggedIn />
-      <Box sx={{ padding: "2rem", marginTop: "64px" }}>       
+      <Box sx={{ padding: "2rem", marginTop: "64px" }}>
         <Card sx={{ maxWidth: "fit-content", mx: "auto" }}>
           <Grid container>
             <Grid>
@@ -102,22 +108,25 @@ export default function DashboardClient({ user, events }: { user: form, events: 
             </Grid>
             <Grid>
               <>
-                    <input
-        ref={fileInputRef}
-        type="file"
-        accept="image/*"
-        hidden
-        onChange={handleFileChange}
-      />
-      <Tooltip title="Customize your avatar" arrow>
-      <IconButton onClick={handleAvatarClick} sx={{ p: 0, mt: 1.5 }}>
-              <Avatar
-                alt={user.username || "user"}
-                src={`/avatars/${user.id}`}
-                sx={{ width: 56, height: 56, mt: 1.5 }}
-              />
-              </IconButton>
-              </Tooltip>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/*"
+                  hidden
+                  onChange={handleFileChange}
+                />
+                <Tooltip title="Customize your avatar" arrow>
+                  <IconButton
+                    onClick={handleAvatarClick}
+                    sx={{ p: 0, mt: 1.5 }}
+                  >
+                    <Avatar
+                      alt={user.username || "user"}
+                      src={`/avatars/${user.id}`}
+                      sx={{ width: 56, height: 56, mt: 1.5 }}
+                    />
+                  </IconButton>
+                </Tooltip>
               </>
             </Grid>
           </Grid>
@@ -127,40 +136,45 @@ export default function DashboardClient({ user, events }: { user: form, events: 
       <Box sx={{ flexGrow: 1, p: 3 }}>
         <Grid container spacing={3}>
           {events.length === 0 ? (
-        <Typography variant="overline" sx={{m: "auto"}}>Nu planificate evenimenturi in moment dat</Typography>
-      ) : (
-        <>
-          {events.map((event) => (
-            <Grid size={{ xs: 12, sm: 6, md: 4 }} key={event.id}>
-              <EventOrganizationCard
-                category={event.category?.name ?? "Fara categorie"}
-                town={event.location?.name ?? event.address}
-                name={event.name}
-                organizer={event.organizer?.username ?? "Nu disponibil"}
-                startTime={new Date(event.startTime).toLocaleString("ru-RU", {
-                  dateStyle: "medium",
-                  timeStyle: "short",
-                })}
-                duration={event.duration ? `${event.duration} min.` : "Neindicat"}
-                status={event.status}
-                estimatedBudget={Number(event.estimatedBudget ?? 0)}
-              />
-            </Grid>
-          ))}
-          </>
+            <Typography variant="overline" sx={{ m: "auto" }}>
+              Nu planificate evenimenturi in moment dat
+            </Typography>
+          ) : (
+            <>
+              {events.map((event) => (
+                <Grid size={{ xs: 12, sm: 6, md: 4, lg: 2 }} key={event.id}>
+                  <EventOrganizationCard
+                    category={event.category?.name ?? "Fara categorie"}
+                    town={event.location?.name ?? event.address}
+                    name={event.name}
+                    organizer={event.organizer?.username ?? "Nu disponibil"}
+                    startTime={new Date(event.startTime).toLocaleString(
+                      "ru-RU",
+                      {
+                        dateStyle: "medium",
+                        timeStyle: "short",
+                      },
+                    )}
+                    duration={
+                      event.duration ? `${event.duration} min.` : "Neindicat"
+                    }
+                    status={event.status}
+                    estimatedBudget={Number(event.estimatedBudget ?? 0)}
+                  />
+                </Grid>
+              ))}
+            </>
           )}
         </Grid>
-</Box>
+      </Box>
 
       <Box sx={{ height: 320, transform: "translateZ(0px)", flexGrow: 1 }}>
         <IconButton
           onClick={() => setActiveDialog("add")}
           sx={{ position: "absolute", bottom: 16, right: 16 }}
-          >
+        >
           <SpeedDialIcon color="primary" />
-
         </IconButton>
-
       </Box>
 
       <Dialog
@@ -206,16 +220,26 @@ export default function DashboardClient({ user, events }: { user: form, events: 
           </>
         )}
 
-                {activeDialog === "delete" && (
+        {activeDialog === "delete" && (
           <>
             <DialogTitle>Atenție!</DialogTitle>
             <DialogContent dividers>
               <Typography>Sunteți siguri?</Typography>
-              <Typography variant="button">Daca aveti evenimente in lista, nu puteți sa ștergeți</Typography>
+              <Typography variant="button">
+                Daca aveti evenimente in lista, nu puteți sa ștergeți
+              </Typography>
             </DialogContent>
             <DialogActions>
-              <Button onClick={handleClose} variant="contained">Nu</Button>
-              <Button disabled={events.length !== 0} onClick={() => handleDelete(user.id)} color="error">Da, șterge contul meu</Button>
+              <Button onClick={handleClose} variant="contained">
+                Nu
+              </Button>
+              <Button
+                disabled={events.length !== 0}
+                onClick={() => handleDelete(user.id)}
+                color="error"
+              >
+                Da, șterge contul meu
+              </Button>
             </DialogActions>
           </>
         )}

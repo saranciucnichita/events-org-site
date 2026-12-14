@@ -2,6 +2,7 @@ import {
   Injectable,
   ConflictException,
   InternalServerErrorException,
+  NotFoundException
 } from "@nestjs/common";
 import { PrismaService } from "./prisma.service.js";
 import { User, Prisma } from "./generated/prisma/client.js";
@@ -70,9 +71,17 @@ export class UserService {
     });
   }
 
-  async deleteUser(where: Prisma.UserWhereUniqueInput): Promise<User> {
-    return this.prisma.user.delete({
-      where,
-    });
+  async deleteUser(where: Prisma.UserWhereUniqueInput): Promise<void> {
+    try {
+      await this.prisma.user.delete({ where });
+    } catch (error) {
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2025'
+      ) {
+        throw new NotFoundException('User not found');
+      }
+      throw error;
+    }
   }
 }

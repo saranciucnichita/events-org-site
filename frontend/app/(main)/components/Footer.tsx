@@ -6,7 +6,6 @@ import Typography from "@mui/material/Typography";
 import Link from "@mui/material/Link";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
-import { createTheme, ThemeProvider } from "@mui/material/styles";
 import Divider from "@mui/material/Divider";
 
 import IconButton from "@mui/material/IconButton";
@@ -14,12 +13,6 @@ import XIcon from "@mui/icons-material/X";
 import InstagramIcon from "@mui/icons-material/Instagram";
 import FacebookIcon from "@mui/icons-material/Facebook";
 import EmailIcon from "@mui/icons-material/Email";
-
-const dark = createTheme({
-  palette: {
-    mode: "dark",
-  },
-});
 
 export default function Footer() {
   const footerLinks = [
@@ -35,18 +28,24 @@ export default function Footer() {
       {" "}
       {/* color transition */}
       <Box
-        sx={{
+        sx={(theme) => ({
           background: "linear-gradient(to bottom, #ffffff, #f9f2f8)",
-          height: "20px",
-        }}
+          ...theme.applyStyles('dark', {
+              background: "linear-gradient(to bottom, var(--mui-palette-background-default), #1e1e2f)",
+            }),
+            height: "20px",
+        })}
       />
       <Stack
         direction={{ xs: "column", sm: "row" }}
-        sx={{
+          sx={(theme) => ({
+            backgroundColor: '#f9f2f8',
+            ...theme.applyStyles('dark', {
+              backgroundColor: '#1e1e2f',
+            }),
           justifyContent: "space-evenly",
           alignItems: "flex-start",
-          backgroundColor: "#f9f2f8",
-        }}
+        })}
       >
         <Box
           sx={{
@@ -64,7 +63,6 @@ export default function Footer() {
               key={item.label}
               href={item.url}
               underline="hover"
-              color="common.black"
               variant="subtitle2"
             >
               {item.label}
@@ -96,26 +94,32 @@ export default function Footer() {
             id="outlined-basic"
             label="Email"
             variant="outlined"
-            sx={{ input: { color: "common.black" } }}
+            sx={{ input: { color: "inherit" } }}
           />
         </Box>
       </Stack>
       {/* color transition */}
       <Box
-        sx={{
+        sx={(theme) => ({
           background: "linear-gradient(to bottom, #f9f2f8, #fceffa)",
+          ...theme.applyStyles('dark', {
+              background: "linear-gradient(to bottom, #1e1e2f, #1d1d2b)",
+            }),
           height: "20px",
-        }}
+        })}
       />
       <Box
         component="footer"
-        sx={{
+        sx={(theme) => ({
+          backgroundColor: "#fceffa",
+          ...theme.applyStyles('dark', {
+              backgroundColor: '#1d1d2b',
+            }),
           py: 0.5,
           px: 0.5,
           my: 0,
-          backgroundColor: "#fceffa",
-          color: "common.black",
-        }}
+          
+        })}
       >
         <Container sx={{ backgroundColor: "inherit" }}>
           <Stack direction="row" spacing={1} sx={{ justifyContent: "center" }}>

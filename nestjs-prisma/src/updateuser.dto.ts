@@ -4,7 +4,6 @@ import {
   IsOptional,
   Min,
   Max,
-  IsNumber,
   IsNotEmpty,
   MinLength,
   IsEmail,

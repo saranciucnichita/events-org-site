@@ -5,7 +5,7 @@ import {
   IsString,
   IsEmail,
   MinLength,
-  IsNotEmpty
+  IsNotEmpty,
 } from "class-validator";
 import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
 
@@ -30,8 +30,8 @@ export class CreateUserDto {
 
   @ApiPropertyOptional({ type: Number, nullable: true })
   @Transform(({ value }) => {
-  if (value === "" || value === null || value === undefined) return null;
-  return value;
+    if (value === "" || value === null || value === undefined) return null;
+    return value;
   })
   @IsOptional()
   locationId?: number | null;

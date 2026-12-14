@@ -14,7 +14,7 @@ import TextField from "@mui/material/TextField";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import { blueGrey } from "@mui/material/colors";
-import { createTheme, ThemeProvider } from "@mui/material/styles";
+import GlobalStyles from '@mui/material/GlobalStyles';
 import Image from "next/image";
 import logo from "/public/EVENT logo.svg";
 import Slide from "@mui/material/Slide";
@@ -40,14 +40,6 @@ import { styled } from "@mui/material/styles";
 import InputBase from "@mui/material/InputBase";
 import { formclear } from "../components/FormDataInterface";
 import { getLocations } from "../../actions";
-
-const theme = createTheme({
-  palette: {
-    background: {
-      default: blueGrey["A100"],
-    },
-  },
-});
 
 interface Location {
   id: number;
@@ -182,7 +174,17 @@ export default function UserForm() {
   */
 
   return (
-    <ThemeProvider theme={theme}>
+    <>
+      <GlobalStyles
+        styles={(theme) => ({
+          body: {
+            backgroundColor: blueGrey['A100'],
+            ...theme.applyStyles('dark', {
+              backgroundColor: (theme.vars || theme).palette.background.default,
+            }),
+          },
+        })}
+      />
       <Slide
         direction="right"
         in={slide}
@@ -195,13 +197,16 @@ export default function UserForm() {
       >
         <Container
           maxWidth="xs"
-          sx={{
-            bgcolor: "white",
+          sx={(theme) => ({
+            bgcolor: '#ffffff',
+            ...theme.applyStyles('dark', {
+              bgcolor: '#1e1e2f',
+            }),
             borderRadius: 2,
             boxShadow: 4,
             p: 4,
             my: { sm: 2.5, md: 4, lg: 5 },
-          }}
+          })}
         >
           <Box
             component="form"
@@ -394,6 +399,6 @@ export default function UserForm() {
       ) : (
         <></>
       )}
-    </ThemeProvider>
+    </>
   );
 }

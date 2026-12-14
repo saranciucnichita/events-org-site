@@ -13,12 +13,17 @@ import {
   Place as PlaceIcon,
   Category as CategoryIcon,
 } from "@mui/icons-material";
-import PersonIcon from '@mui/icons-material/Person';
-import AccountBalanceIcon from '@mui/icons-material/AccountBalance';
+import PersonIcon from "@mui/icons-material/Person";
+import AccountBalanceIcon from "@mui/icons-material/AccountBalance";
 
 // Определение типов для статуса события
 type EventStatus =
-  "draft" | "confirmed" | "in_progress" | "completed" | "cancelled" | (string & {});
+  | "draft"
+  | "confirmed"
+  | "in_progress"
+  | "completed"
+  | "cancelled"
+  | (string & {});
 
 interface EventCardProps {
   category: string;
@@ -66,6 +71,8 @@ export const EventOrganizationCard: React.FC<EventCardProps> = ({
       elevation={2}
       sx={{
         maxWidth: 400,
+        width: "100%",
+        height: "100%",
         borderRadius: 3,
         transition: "transform 0.3s, box-shadow 0.2s",
         "&:hover": {
@@ -73,7 +80,6 @@ export const EventOrganizationCard: React.FC<EventCardProps> = ({
           boxShadow: 4,
         },
       }}
-      className="mx-7"
     >
       <CardContent sx={{ p: 3 }}>
         <Box
@@ -112,8 +118,7 @@ export const EventOrganizationCard: React.FC<EventCardProps> = ({
           {name}
         </Typography>
 
-        <Stack sx={{ spacing: "1.5" }} className="my-2.5">
-
+        <Stack spacing="1.5" className="my-2.5">
           <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
             <PersonIcon color="action" fontSize="small" />
             <Typography variant="body2" color="text.secondary">
@@ -171,7 +176,11 @@ export const EventOrganizationCard: React.FC<EventCardProps> = ({
           }}
         >
           <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
-            <AccountBalanceIcon color="primary" fontSize="small" sx={{mr: 1}} />
+            <AccountBalanceIcon
+              color="primary"
+              fontSize="small"
+              sx={{ mr: 1 }}
+            />
             <Typography
               variant="body2"
               sx={{ color: "text.secondary", fontWeight: "500" }}
